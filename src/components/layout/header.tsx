@@ -13,11 +13,13 @@ import {
   SheetHeader,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { useToast } from '@/hooks/use-toast';
 
 export default function Header() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  const { toast } = useToast();
 
   useEffect(() => {
     const loggedInStatus = localStorage.getItem('educonnect_isLoggedIn') === 'true';
@@ -43,6 +45,25 @@ export default function Header() {
         }
     }
   };
+  
+  const handleTutorClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (pathname === '/') {
+      const href = e.currentTarget.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const targetElement = document.querySelector(href);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+    toast({
+        title: 'Feature Not Available',
+        description: 'The "Become a Tutor" feature is not yet implemented.',
+        variant: 'destructive',
+    });
+  }
+
 
   if (pathname === '/') {
     return (
@@ -55,7 +76,7 @@ export default function Header() {
                 <div className="hidden md:flex space-x-6 items-center">
                     <a href="#how-it-works" onClick={handleSmoothScroll} className="text-slate-600 hover:text-blue-500 transition duration-300">How It Works</a>
                     <a href="#resources" onClick={handleSmoothScroll} className="text-slate-600 hover:text-blue-500 transition duration-300">Resources</a>
-                    <a href="#join" onClick={handleSmoothScroll} className="text-slate-600 hover:text-blue-500 transition duration-300">Become a Tutor</a>
+                    <a href="#join" onClick={handleTutorClick} className="text-slate-600 hover:text-blue-500 transition duration-300">Become a Tutor</a>
                     <Button onClick={() => router.push('/login')}>Log In</Button>
                 </div>
                 <div className="md:hidden">
@@ -75,7 +96,7 @@ export default function Header() {
                       <div className="flex flex-col space-y-4">
                         <a href="#how-it-works" onClick={handleSmoothScroll} className="text-muted-foreground hover:text-foreground">How It Works</a>
                         <a href="#resources" onClick={handleSmoothScroll} className="text-muted-foreground hover:text-foreground">Resources</a>
-                        <a href="#join" onClick={handleSmoothScroll} className="text-muted-foreground hover:text-foreground">Become a Tutor</a>
+                        <a href="#join" onClick={handleTutorClick} className="text-muted-foreground hover:text-foreground">Become a Tutor</a>
                         <Button onClick={() => router.push('/login')} className="w-full">Log In</Button>
                       </div>
                     </SheetContent>

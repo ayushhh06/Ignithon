@@ -5,11 +5,13 @@ import { useRouter, usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useToast } from '@/hooks/use-toast';
 
 export default function Footer() {
   const router = useRouter();
   const pathname = usePathname();
   const [isClient, setIsClient] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     setIsClient(true);
@@ -31,6 +33,22 @@ export default function Footer() {
       }
     }
   };
+  
+  const handleTutorClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const href = e.currentTarget.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const targetElement = document.querySelector(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+    toast({
+        title: 'Feature Not Available',
+        description: 'The "Become a Tutor" feature is not yet implemented.',
+        variant: 'destructive',
+    });
+  }
 
   if (!isClient) {
     return null;
@@ -50,7 +68,7 @@ export default function Footer() {
                         <ul>
                             <li className="mb-2"><a href="#how-it-works" onClick={handleSmoothScroll} className="text-slate-400 hover:text-white">How It Works</a></li>
                             <li className="mb-2"><a href="#resources" onClick={handleSmoothScroll} className="text-slate-400 hover:text-white">Resources</a></li>
-                            <li className="mb-2"><a href="#join" onClick={handleSmoothScroll} className="text-slate-400 hover:text-white">For Tutors</a></li>
+                            <li className="mb-2"><a href="#join" onClick={handleTutorClick} className="text-slate-400 hover:text-white">For Tutors</a></li>
                         </ul>
                     </div>
                     <div>

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 interface Resource {
   title: string;
@@ -37,6 +38,7 @@ export default function HomePage() {
   const [filteredResources, setFilteredResources] = useState<Resource[]>(resourcesData);
   const [isLoginModalOpen, setLoginModalOpen] = useState(false);
   const router = useRouter();
+  const { toast } = useToast();
 
   useEffect(() => {
     const newFilteredResources = resourcesData.filter(resource => {
@@ -57,6 +59,15 @@ export default function HomePage() {
       }
     }
   };
+  
+  const handleTutorClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    toast({
+        title: 'Feature Not Available',
+        description: 'The "Become a Tutor" feature is not yet implemented.',
+        variant: 'destructive',
+    });
+  }
 
   return (
     <>
@@ -190,7 +201,7 @@ export default function HomePage() {
             <div className="max-w-4xl mx-auto bg-white p-10 rounded-2xl shadow-xl">
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Empower the Next Generation</h2>
               <p className="text-slate-600 text-lg mb-8">Share your knowledge and make a lasting impact. Join our community of volunteer tutors and help shape a brighter future for students everywhere.</p>
-              <a href="#" className="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 shadow-lg">Become a Tutor Today</a>
+              <a href="#" onClick={handleTutorClick} className="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 shadow-lg">Become a Tutor Today</a>
             </div>
           </div>
         </section>
