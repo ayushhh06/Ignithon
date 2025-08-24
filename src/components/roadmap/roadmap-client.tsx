@@ -28,7 +28,7 @@ export default function RoadmapClient() {
     setIsClient(true);
     const isLoggedIn = localStorage.getItem('educonnect_isLoggedIn') === 'true';
     if (!isLoggedIn) {
-      router.replace('/');
+      router.replace('/login');
     }
   }, [router]);
 
@@ -79,7 +79,7 @@ export default function RoadmapClient() {
     );
   }
 
-  const profileInitial = userName.charAt(0).toUpperCase() || 'S';
+  const profileInitial = userName ? userName.charAt(0).toUpperCase() : 'S';
 
   return (
     <>
@@ -95,14 +95,12 @@ export default function RoadmapClient() {
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-8">
         <aside className="md:w-1/3 lg:w-1/4 flex flex-col items-center md:items-start gap-6 bg-card p-6 rounded-2xl shadow-sm self-start sticky top-24">
           <div className="flex flex-row md:flex-col items-center gap-4 w-full">
-            <Image
-              src={`https://placehold.co/100x100/E0F2FE/0EA5E9?text=${profileInitial}`}
+            <div
               data-ai-hint="profile avatar"
-              alt="Student's Profile"
-              width={100}
-              height={100}
-              className="w-24 h-24 rounded-full border-4 border-white shadow-lg"
-            />
+              className="w-24 h-24 rounded-full border-4 border-white shadow-lg flex items-center justify-center bg-blue-100 text-blue-500"
+            >
+                <span className="text-4xl font-bold">{profileInitial}</span>
+            </div>
             <div className="text-center md:text-left">
               <h2 className="text-2xl font-bold text-foreground">{userName}</h2>
               <p className="text-muted-foreground">Grade {userGrade}</p>

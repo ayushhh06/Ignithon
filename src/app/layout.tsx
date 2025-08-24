@@ -17,7 +17,7 @@ const fontCode = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
-  title: 'EduPath - Your Learning Roadmap',
+  title: 'EduConnect - Your Learning Roadmap',
   description: 'AI-Powered personalized learning paths for students.',
 };
 

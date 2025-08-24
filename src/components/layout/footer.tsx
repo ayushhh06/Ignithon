@@ -1,11 +1,12 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
 
 export default function Footer() {
   const router = useRouter();
+  const pathname = usePathname();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -22,12 +23,50 @@ export default function Footer() {
   if (!isClient) {
     return null;
   }
+  
+  if (pathname === '/') {
+      return (
+        <footer className="bg-slate-800 text-white">
+            <div className="container mx-auto px-6 py-10">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <h3 className="text-xl font-bold mb-4">EduConnect</h3>
+                        <p className="text-slate-400">Fostering inclusive and equitable quality education for all.</p>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold mb-4">Quick Links</h4>
+                        <ul>
+                            <li className="mb-2"><a href="#resources" className="text-slate-400 hover:text-white">Resources</a></li>
+                            <li className="mb-2"><a href="#ai-guide" className="text-slate-400 hover:text-white">AI Guide</a></li>
+                            <li className="mb-2"><a href="#how-it-works" className="text-slate-400 hover:text-white">How It Works</a></li>
+                            <li className="mb-2"><a href="#join" className="text-slate-400 hover:text-white">For Tutors</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold mb-4">Legal</h4>
+                        <ul>
+                            <li className="mb-2"><a href="#" className="text-slate-400 hover:text-white">Privacy Policy</a></li>
+                            <li className="mb-2"><a href="#" className="text-slate-400 hover:text-white">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold mb-4">SDG 4: Quality Education</h4>
+                         <p className="text-slate-400">This project is inspired by the UN's Sustainable Development Goals.</p>
+                    </div>
+                </div>
+                <div className="border-t border-slate-700 mt-8 pt-6 text-center text-slate-500">
+                    <p>&copy; 2025 EduConnect. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+      )
+  }
 
   return (
     <footer className="bg-slate-800 text-white mt-20">
       <div className="container mx-auto px-6 py-10">
         <div className="text-center border-t border-slate-700 pt-6 text-slate-500">
-          <p>&copy; {new Date().getFullYear()} EduPath. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} EduConnect. All Rights Reserved.</p>
           <p className="text-xs mt-2">
             Need to change student?{' '}
             <Button

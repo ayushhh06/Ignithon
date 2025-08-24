@@ -1,0 +1,22 @@
+import LoginForm from "@/components/auth/login-form";
+import Logo from "@/components/logo";
+
+export default function LoginPage() {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background">
+      <div className="w-full max-w-md bg-card p-8 rounded-2xl shadow-2xl text-center">
+        <div className="flex items-center justify-center text-4xl font-bold text-primary-foreground mb-6">
+          <Logo className="mr-3 h-9 w-9 text-primary" />
+          <span className="text-foreground">EduConnect</span>
+        </div>
+        <h1 className="text-3xl font-bold text-foreground mb-2">
+          Welcome!
+        </h1>
+        <p className="text-muted-foreground mb-8">
+          Let's get your learning path set up.
+        </p>
+        <LoginForm />
+      </div>
+    </div>
+  );
+}

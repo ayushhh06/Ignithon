@@ -1,8 +1,9 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Logo from '@/components/logo';
@@ -16,11 +17,12 @@ import {
 export default function Header() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
-    // Check localStorage only on the client side
-    setIsLoggedIn(localStorage.getItem('educonnect_isLoggedIn') === 'true');
-  }, []);
+    const loggedInStatus = localStorage.getItem('educonnect_isLoggedIn') === 'true';
+    setIsLoggedIn(loggedInStatus);
+  }, [pathname]);
 
   const handleLogout = () => {
     localStorage.clear();
@@ -28,16 +30,70 @@ export default function Header() {
     router.push('/');
     window.location.reload();
   };
+  
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === '/') {
+        e.preventDefault();
+        const href = e.currentTarget.getAttribute('href');
+        if (href && href.startsWith('#')) {
+            const targetElement = document.querySelector(href);
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    }
+  };
+
+  if (pathname === '/') {
+    return (
+        <header className="bg-white shadow-md sticky top-0 z-50">
+            <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" className="text-2xl font-bold text-blue-500">
+                    <Logo className="inline-block mr-2 -mt-1 h-7 w-7" />
+                    EduConnect
+                </a>
+                <div className="hidden md:flex space-x-6 items-center">
+                    <a href="#resources" onClick={handleSmoothScroll} className="text-slate-600 hover:text-blue-500 transition duration-300">Resources</a>
+                    <a href="#how-it-works" onClick={handleSmoothScroll} className="text-slate-600 hover:text-blue-500 transition duration-300">How It Works</a>
+                    <a href="#join" onClick={handleSmoothScroll} className="text-slate-600 hover:text-blue-500 transition duration-300">Become a Tutor</a>
+                    <Button onClick={() => router.push('/login')}>Log In</Button>
+                </div>
+                <div className="md:hidden">
+                  <Sheet>
+                    <SheetTrigger asChild>
+                      <Button variant="ghost" size="icon">
+                        <Menu className="h-6 w-6" />
+                      </Button>
+                    </SheetTrigger>
+                    <SheetContent side="right">
+                      <SheetHeader>
+                        <a href="#" className="flex items-center gap-2 text-xl font-bold text-primary-foreground mb-4">
+                          <Logo className="h-6 w-6 text-primary" />
+                          <span className='text-foreground'>EduConnect</span>
+                        </a>
+                      </SheetHeader>
+                      <div className="flex flex-col space-y-4">
+                        <a href="#resources" onClick={handleSmoothScroll} className="text-muted-foreground hover:text-foreground">Resources</a>
+                        <a href="#how-it-works" onClick={handleSmoothScroll} className="text-muted-foreground hover:text-foreground">How It Works</a>
+                        <a href="#join" onClick={handleSmoothScroll} className="text-muted-foreground hover:text-foreground">Become a Tutor</a>
+                        <Button onClick={() => router.push('/login')} className="w-full">Log In</Button>
+                      </div>
+                    </SheetContent>
+                  </Sheet>
+                </div>
+            </nav>
+        </header>
+    );
+  }
 
   return (
     <header className="bg-card shadow-md sticky top-0 z-40">
       <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
         <Link href={isLoggedIn ? "/roadmap" : "/"} className="flex items-center gap-2 text-2xl font-bold text-primary-foreground">
           <Logo className="h-7 w-7 text-primary" />
-          <span className='text-foreground'>EduPath</span>
+          <span className='text-foreground'>EduConnect</span>
         </Link>
         
-        {/* Desktop Menu */}
         <div className="hidden md:flex space-x-6 items-center">
           {isLoggedIn ? (
             <>
@@ -53,12 +109,11 @@ export default function Header() {
             </>
           ) : (
              <Button asChild>
-                <Link href="/">Log In</Link>
+                <Link href="/login">Log In</Link>
             </Button>
           )}
         </div>
 
-        {/* Mobile Menu */}
         <div className="md:hidden">
           <Sheet>
             <SheetTrigger asChild>
@@ -70,7 +125,7 @@ export default function Header() {
               <SheetHeader>
                 <Link href={isLoggedIn ? "/roadmap" : "/"} className="flex items-center gap-2 text-xl font-bold text-primary-foreground mb-4">
                   <Logo className="h-6 w-6 text-primary" />
-                  <span className='text-foreground'>EduPath</span>
+                  <span className='text-foreground'>EduConnect</span>
                 </Link>
               </SheetHeader>
               <div className="flex flex-col space-y-4">
@@ -88,7 +143,7 @@ export default function Header() {
                   </>
                 ) : (
                   <Button asChild>
-                    <Link href="/">Log In</Link>
+                    <Link href="/login">Log In</Link>
                   </Button>
                 )}
               </div>
@@ -99,3 +154,5 @@ export default function Header() {
     </header>
   );
 }
+
+    
