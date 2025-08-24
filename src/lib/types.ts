@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 export interface Quiz {
   question: string;
   options: string[];
@@ -25,3 +27,11 @@ export interface Resource {
   type: 'video' | 'article' | 'exercise';
   link: string;
 }
+
+export const ChatHistorySchema = z.array(
+  z.object({
+    role: z.enum(['user', 'model']),
+    content: z.array(z.object({ text: z.string() })),
+  })
+);
+export type ChatHistory = z.infer<typeof ChatHistorySchema>;

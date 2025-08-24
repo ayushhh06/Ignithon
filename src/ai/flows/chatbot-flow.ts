@@ -9,7 +9,7 @@
 import {ai} from '@/ai/genkit';
 import { generate } from 'genkit';
 import type {Message} from 'genkit/history';
-import type { ChatHistory } from '@/app/actions';
+import type { ChatHistory } from '@/lib/types';
 
 export async function chat(history: ChatHistory): Promise<string> {
   const model = 'googleai/gemini-2.0-flash';

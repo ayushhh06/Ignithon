@@ -3,15 +3,7 @@
 import { learningPathRecommendation } from '@/ai/flows/learning-path-recommendation';
 import type { LearningPathRecommendationInput } from '@/ai/flows/learning-path-recommendation';
 import { chat } from '@/ai/flows/chatbot-flow';
-import { z } from 'zod';
-
-export const ChatHistorySchema = z.array(
-  z.object({
-    role: z.enum(['user', 'model']),
-    content: z.array(z.object({ text: z.string() })),
-  })
-);
-export type ChatHistory = z.infer<typeof ChatHistorySchema>;
+import type { ChatHistory } from '@/lib/types';
 
 export async function getLearningPathRecommendations(
   input: LearningPathRecommendationInput

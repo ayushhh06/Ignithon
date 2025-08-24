@@ -7,7 +7,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { MessageCircle, Send, X, Bot, User, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getChatbotResponse } from '@/app/actions';
-import type { ChatHistory } from '@/app/actions';
+import type { ChatHistory } from '@/lib/types';
 
 interface Message {
   role: 'user' | 'model';
