@@ -3,6 +3,7 @@
 import { useRouter, usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 export default function Footer() {
   const router = useRouter();
@@ -17,7 +18,19 @@ export default function Footer() {
     localStorage.clear();
     router.push('/');
     // A full reload might be better to ensure all state is cleared
-    window.location.reload(); 
+    // Using router.refresh() might be another option in some cases
+    setTimeout(() => window.location.reload(), 50);
+  };
+  
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const href = e.currentTarget.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const targetElement = document.querySelector(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
   };
 
   if (!isClient) {
@@ -36,10 +49,9 @@ export default function Footer() {
                     <div>
                         <h4 className="font-semibold mb-4">Quick Links</h4>
                         <ul>
-                            <li className="mb-2"><a href="#resources" className="text-slate-400 hover:text-white">Resources</a></li>
-                            <li className="mb-2"><a href="#ai-guide" className="text-slate-400 hover:text-white">AI Guide</a></li>
-                            <li className="mb-2"><a href="#how-it-works" className="text-slate-400 hover:text-white">How It Works</a></li>
-                            <li className="mb-2"><a href="#join" className="text-slate-400 hover:text-white">For Tutors</a></li>
+                            <li className="mb-2"><a href="#resources" onClick={handleSmoothScroll} className="text-slate-400 hover:text-white">Resources</a></li>
+                            <li className="mb-2"><a href="#how-it-works" onClick={handleSmoothScroll} className="text-slate-400 hover:text-white">How It Works</a></li>
+                            <li className="mb-2"><a href="#join" onClick={handleSmoothScroll} className="text-slate-400 hover:text-white">For Tutors</a></li>
                         </ul>
                     </div>
                     <div>
@@ -55,23 +67,27 @@ export default function Footer() {
                     </div>
                 </div>
                 <div className="border-t border-slate-700 mt-8 pt-6 text-center text-slate-500">
-                    <p>&copy; 2025 EduConnect. All Rights Reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} EduConnect. All Rights Reserved.</p>
                 </div>
             </div>
         </footer>
       )
   }
+  
+  if (pathname === '/login') {
+    return null; // Don't show footer on login page
+  }
 
   return (
-    <footer className="bg-slate-800 text-white mt-20">
-      <div className="container mx-auto px-6 py-10">
-        <div className="text-center border-t border-slate-700 pt-6 text-slate-500">
+    <footer className="bg-background border-t mt-auto">
+      <div className="container mx-auto px-6 py-6">
+        <div className="text-center text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} EduConnect. All Rights Reserved.</p>
           <p className="text-xs mt-2">
             Need to change student?{' '}
             <Button
               variant="link"
-              className="text-blue-400 hover:underline p-0 h-auto"
+              className="text-primary hover:underline p-0 h-auto"
               onClick={handleReset}
             >
               Reset & Log Out
