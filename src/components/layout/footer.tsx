@@ -54,6 +54,8 @@ export default function Footer() {
     return null;
   }
   
+  const isAuthPage = pathname === '/login' || pathname === '/signup';
+
   if (pathname === '/') {
       return (
         <footer className="bg-slate-800 text-white">
@@ -91,7 +93,7 @@ export default function Footer() {
       )
   }
   
-  if (pathname === '/login' || pathname === '/signup') {
+  if (isAuthPage) {
     return null; // Don't show footer on login or signup pages
   }
 
