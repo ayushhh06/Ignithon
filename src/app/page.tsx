@@ -90,6 +90,39 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* How It Works Section */}
+        <section id="how-it-works" className="py-20">
+          <div className="container mx-auto px-6">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900">How It Works</h2>
+              <p className="text-slate-600 mt-4 max-w-2xl mx-auto">A simple, inclusive, and effective path to better learning.</p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-10">
+              <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
+                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-blue-500 mx-auto mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 12-3-9-9 3-4 11 11 4 3-9-9-3z"></path><path d="M11 15l-1.1-2.5-2.5-1.1L15 11z"></path></svg>
+                </div>
+                <h3 className="text-xl font-semibold mb-2">1. Discover Resources</h3>
+                <p className="text-slate-600">Browse our library of free, high-quality educational materials curated for various subjects and grade levels.</p>
+              </div>
+              <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
+                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-green-100 text-green-500 mx-auto mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                </div>
+                <h3 className="text-xl font-semibold mb-2">2. Connect with Tutors</h3>
+                <p className="text-slate-600">Find and schedule sessions with volunteer tutors who are passionate about helping you succeed.</p>
+              </div>
+              <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
+                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 text-indigo-500 mx-auto mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>
+                </div>
+                <h3 className="text-xl font-semibold mb-2">3. Achieve Your Goals</h3>
+                <p className="text-slate-600">Empower your learning journey, build confidence, and unlock your full potential.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Resources Section */}
         <section id="resources" className="py-20 bg-slate-100">
           <div className="container mx-auto px-6">
@@ -147,39 +180,6 @@ export default function HomePage() {
                   <p>Please try adjusting your filters.</p>
                 </div>
               )}
-            </div>
-          </div>
-        </section>
-
-        {/* How It Works Section */}
-        <section id="how-it-works" className="py-20">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900">How It Works</h2>
-              <p className="text-slate-600 mt-4 max-w-2xl mx-auto">A simple, inclusive, and effective path to better learning.</p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-10">
-              <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
-                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-blue-500 mx-auto mb-4">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 12-3-9-9 3-4 11 11 4 3-9-9-3z"></path><path d="M11 15l-1.1-2.5-2.5-1.1L15 11z"></path></svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-2">1. Discover Resources</h3>
-                <p className="text-slate-600">Browse our library of free, high-quality educational materials curated for various subjects and grade levels.</p>
-              </div>
-              <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
-                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-green-100 text-green-500 mx-auto mb-4">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-2">2. Connect with Tutors</h3>
-                <p className="text-slate-600">Find and schedule sessions with volunteer tutors who are passionate about helping you succeed.</p>
-              </div>
-              <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
-                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 text-indigo-500 mx-auto mb-4">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-2">3. Achieve Your Goals</h3>
-                <p className="text-slate-600">Empower your learning journey, build confidence, and unlock your full potential.</p>
-              </div>
             </div>
           </div>
         </section>
