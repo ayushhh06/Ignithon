@@ -15,34 +15,39 @@ interface ChatMessage {
   content: string;
 }
 
+const initialHistory: ChatMessage[] = [
+  { role: 'model', content: "Hello! I'm Sparky, your friendly AI assistant for EduConnect. How can I help you learn today?" },
+];
+
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [history, setHistory] = useState<ChatMessage[]>([
-    { role: 'model', content: "Hello! I'm Sparky, your friendly AI assistant for EduConnect. How can I help you learn today?" },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>(initialHistory);
 
   const handleSend = async () => {
     if (!input.trim()) return;
 
     const newUserMessage: ChatMessage = { role: 'user', content: input };
-    const newHistory = [...history, newUserMessage];
-    setHistory(newHistory);
+    const currentMessages = [...messages, newUserMessage];
+    setMessages(currentMessages);
     setInput('');
     setIsLoading(true);
     
+    // Pass the history *before* the new user message
+    const historyForApi = messages;
+
     const result = await getChatbotResponse({
-        history: history, // Send previous history
+        history: historyForApi,
         message: input,
     });
 
     if (result.success && result.data) {
         const newModelMessage: ChatMessage = { role: 'model', content: result.data };
-        setHistory([...newHistory, newModelMessage]);
+        setMessages([...currentMessages, newModelMessage]);
     } else {
         const errorMessage: ChatMessage = { role: 'model', content: "Sorry, I couldn't get a response. Please try again."};
-        setHistory([...newHistory, errorMessage]);
+        setMessages([...currentMessages, errorMessage]);
     }
     setIsLoading(false);
   };
@@ -66,7 +71,7 @@ export default function Chatbot() {
           </SheetHeader>
           <ScrollArea className="flex-1 p-4">
             <div className="space-y-4">
-                {history.map((message, index) => (
+                {messages.map((message, index) => (
                     <div
                     key={index}
                     className={cn(
