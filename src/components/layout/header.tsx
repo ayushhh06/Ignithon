@@ -53,8 +53,8 @@ export default function Header() {
                     EduConnect
                 </a>
                 <div className="hidden md:flex space-x-6 items-center">
-                    <a href="#resources" onClick={handleSmoothScroll} className="text-slate-600 hover:text-blue-500 transition duration-300">Resources</a>
                     <a href="#how-it-works" onClick={handleSmoothScroll} className="text-slate-600 hover:text-blue-500 transition duration-300">How It Works</a>
+                    <a href="#resources" onClick={handleSmoothScroll} className="text-slate-600 hover:text-blue-500 transition duration-300">Resources</a>
                     <a href="#join" onClick={handleSmoothScroll} className="text-slate-600 hover:text-blue-500 transition duration-300">Become a Tutor</a>
                     <Button onClick={() => router.push('/login')}>Log In</Button>
                 </div>
@@ -73,8 +73,8 @@ export default function Header() {
                         </a>
                       </SheetHeader>
                       <div className="flex flex-col space-y-4">
-                        <a href="#resources" onClick={handleSmoothScroll} className="text-muted-foreground hover:text-foreground">Resources</a>
                         <a href="#how-it-works" onClick={handleSmoothScroll} className="text-muted-foreground hover:text-foreground">How It Works</a>
+                        <a href="#resources" onClick={handleSmoothScroll} className="text-muted-foreground hover:text-foreground">Resources</a>
                         <a href="#join" onClick={handleSmoothScroll} className="text-muted-foreground hover:text-foreground">Become a Tutor</a>
                         <Button onClick={() => router.push('/login')} className="w-full">Log In</Button>
                       </div>
@@ -154,5 +154,3 @@ export default function Header() {
     </header>
   );
 }
-
-    

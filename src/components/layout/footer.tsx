@@ -48,8 +48,8 @@ export default function Footer() {
                     <div>
                         <h4 className="font-semibold mb-4">Quick Links</h4>
                         <ul>
-                            <li className="mb-2"><a href="#resources" onClick={handleSmoothScroll} className="text-slate-400 hover:text-white">Resources</a></li>
                             <li className="mb-2"><a href="#how-it-works" onClick={handleSmoothScroll} className="text-slate-400 hover:text-white">How It Works</a></li>
+                            <li className="mb-2"><a href="#resources" onClick={handleSmoothScroll} className="text-slate-400 hover:text-white">Resources</a></li>
                             <li className="mb-2"><a href="#join" onClick={handleSmoothScroll} className="text-slate-400 hover:text-white">For Tutors</a></li>
                         </ul>
                     </div>
@@ -73,8 +73,8 @@ export default function Footer() {
       )
   }
   
-  if (pathname === '/login') {
-    return null; // Don't show footer on login page
+  if (pathname === '/login' || pathname === '/signup') {
+    return null; // Don't show footer on login or signup pages
   }
 
   return (

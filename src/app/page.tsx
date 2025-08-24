@@ -1,7 +1,7 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 interface Resource {
   title: string;
@@ -36,6 +36,7 @@ export default function HomePage() {
   const [filters, setFilters] = useState({ subject: 'all', grade: 'all' });
   const [filteredResources, setFilteredResources] = useState<Resource[]>(resourcesData);
   const [isLoginModalOpen, setLoginModalOpen] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     const newFilteredResources = resourcesData.filter(resource => {
@@ -86,39 +87,6 @@ export default function HomePage() {
             <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-4">Quality Education for Every Child</h1>
             <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8 text-blue-100">Connecting students in underserved communities with free learning resources and volunteer tutors from around the world.</p>
             <a href="#resources" onClick={handleSmoothScroll} className="bg-white text-blue-600 font-bold py-3 px-8 rounded-full text-lg hover:bg-slate-100 transition duration-300 shadow-lg">Explore Resources</a>
-          </div>
-        </section>
-
-        {/* How It Works Section */}
-        <section id="how-it-works" className="py-20">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900">How It Works</h2>
-              <p className="text-slate-600 mt-4 max-w-2xl mx-auto">A simple, inclusive, and effective path to better learning.</p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-10">
-              <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
-                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-blue-500 mx-auto mb-4">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 12-3-9-9 3-4 11 11 4 3-9-9-3z"></path><path d="M11 15l-1.1-2.5-2.5-1.1L15 11z"></path></svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-2">1. Discover Resources</h3>
-                <p className="text-slate-600">Browse our library of free, high-quality educational materials curated for various subjects and grade levels.</p>
-              </div>
-              <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
-                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-green-100 text-green-500 mx-auto mb-4">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-2">2. Connect with Tutors</h3>
-                <p className="text-slate-600">Find and schedule sessions with volunteer tutors who are passionate about helping you succeed.</p>
-              </div>
-              <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
-                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 text-indigo-500 mx-auto mb-4">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-2">3. Achieve Your Goals</h3>
-                <p className="text-slate-600">Empower your learning journey, build confidence, and unlock your full potential.</p>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -183,6 +151,39 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* How It Works Section */}
+        <section id="how-it-works" className="py-20">
+          <div className="container mx-auto px-6">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900">How It Works</h2>
+              <p className="text-slate-600 mt-4 max-w-2xl mx-auto">A simple, inclusive, and effective path to better learning.</p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-10">
+              <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
+                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-blue-500 mx-auto mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 12-3-9-9 3-4 11 11 4 3-9-9-3z"></path><path d="M11 15l-1.1-2.5-2.5-1.1L15 11z"></path></svg>
+                </div>
+                <h3 className="text-xl font-semibold mb-2">1. Discover Resources</h3>
+                <p className="text-slate-600">Browse our library of free, high-quality educational materials curated for various subjects and grade levels.</p>
+              </div>
+              <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
+                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-green-100 text-green-500 mx-auto mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                </div>
+                <h3 className="text-xl font-semibold mb-2">2. Connect with Tutors</h3>
+                <p className="text-slate-600">Find and schedule sessions with volunteer tutors who are passionate about helping you succeed.</p>
+              </div>
+              <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
+                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 text-indigo-500 mx-auto mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>
+                </div>
+                <h3 className="text-xl font-semibold mb-2">3. Achieve Your Goals</h3>
+                <p className="text-slate-600">Empower your learning journey, build confidence, and unlock your full potential.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Join as a Tutor Section */}
         <section id="join" className="py-20">
           <div className="container mx-auto px-6 text-center">
@@ -212,7 +213,7 @@ export default function HomePage() {
             </button>
             <h3 className="text-3xl font-bold text-center text-blue-900 mb-6 drop-shadow-sm">Ready to Learn? 🚀</h3>
 
-            <form className="space-y-4" onSubmit={e => e.preventDefault()}>
+            <form className="space-y-4" onSubmit={e => {e.preventDefault(); router.push('/login')}}>
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-blue-800">Your Email</label>
                 <input type="email" id="email" name="email" className="mt-1 block w-full p-3 border border-blue-400 rounded-lg shadow-sm focus:ring-blue-600 focus:border-blue-600 transition-colors" required />
@@ -258,5 +259,3 @@ export default function HomePage() {
     </>
   );
 }
-
-    
