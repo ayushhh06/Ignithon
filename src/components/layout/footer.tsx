@@ -18,8 +18,6 @@ export default function Footer() {
   const handleReset = () => {
     localStorage.clear();
     router.push('/');
-    // A full reload might be better to ensure all state is cleared
-    // Using router.refresh() might be another option in some cases
     setTimeout(() => window.location.reload(), 50);
   };
   
