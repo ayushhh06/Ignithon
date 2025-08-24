@@ -4,6 +4,7 @@ import { learningPathRecommendation } from '@/ai/flows/learning-path-recommendat
 import type { LearningPathRecommendationInput } from '@/ai/flows/learning-path-recommendation';
 import { chat } from '@/ai/flows/chatbot-flow';
 import type { ChatHistory } from '@/lib/types';
+import type { Message } from 'genkit/history';
 
 export async function getLearningPathRecommendations(
   input: LearningPathRecommendationInput
@@ -17,7 +18,7 @@ export async function getLearningPathRecommendations(
   }
 }
 
-export async function getChatbotResponse(history: ChatHistory) {
+export async function getChatbotResponse(history: Message[]) {
   try {
     const response = await chat(history);
     return { success: true, data: response };

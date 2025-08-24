@@ -7,19 +7,15 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { MessageCircle, Send, X, Bot, User, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getChatbotResponse } from '@/app/actions';
-import type { ChatHistory } from '@/lib/types';
+import type { Message } from 'genkit/history';
 
-interface Message {
-  role: 'user' | 'model';
-  text: string;
-}
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'model',
-      text: "Hello! I'm your EduConnect AI Assistant, Eddy. How can I help you today?",
+      content: [{text: "Hello! I'm your EduConnect AI Assistant, Eddy. How can I help you today?"}],
     },
   ]);
   const [input, setInput] = useState('');
@@ -41,32 +37,33 @@ export default function Chatbot() {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
 
-    const userMessage: Message = { role: 'user', text: input };
-    setMessages((prev) => [...prev, userMessage]);
+    const userMessage: Message = { role: 'user', content: [{text: input}] };
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
     setInput('');
     setIsLoading(true);
 
-    const historyForApi: ChatHistory = [...messages, userMessage].map(
-      (msg) => ({
-        role: msg.role,
-        content: [{ text: msg.text }],
-      })
-    );
-
-    const result = await getChatbotResponse(historyForApi);
+    const result = await getChatbotResponse(newMessages);
     setIsLoading(false);
 
     if (result.success && result.data) {
-      const botMessage: Message = { role: 'model', text: result.data };
+      const botMessage: Message = { role: 'model', content: [{text: result.data }]};
       setMessages((prev) => [...prev, botMessage]);
     } else {
       const errorMessage: Message = {
         role: 'model',
-        text: 'Sorry, something went wrong. Please try again.',
+        content: [{text: 'Sorry, something went wrong. Please try again.'}],
       };
       setMessages((prev) => [...prev, errorMessage]);
     }
   };
+  
+  const getMessageText = (message: Message): string => {
+    if (message.content.length > 0 && message.content[0].text) {
+      return message.content[0].text;
+    }
+    return '';
+  }
 
   return (
     <>
@@ -112,7 +109,7 @@ export default function Chatbot() {
                       'bg-muted text-muted-foreground rounded-bl-none': message.role === 'model',
                     })}
                   >
-                    <p>{message.text}</p>
+                    <p>{getMessageText(message)}</p>
                   </div>
                 </div>
               ))}

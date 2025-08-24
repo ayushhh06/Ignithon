@@ -9,14 +9,11 @@
 import {ai} from '@/ai/genkit';
 import { generate } from 'genkit';
 import type {Message} from 'genkit/history';
-import type { ChatHistory } from '@/lib/types';
 
-export async function chat(history: ChatHistory): Promise<string> {
-  const model = 'googleai/gemini-2.0-flash';
-  
+export async function chat(history: Message[]): Promise<string> {
   const {output} = await generate({
-    model,
-    history: history as Message[],
+    model: 'googleai/gemini-2.0-flash',
+    history,
     prompt: 'You are a friendly and helpful AI assistant for EduConnect. Your name is Eddy.',
   });
 
