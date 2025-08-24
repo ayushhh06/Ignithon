@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import LoginForm from "@/components/auth/login-form";
 import Logo from "@/components/logo";
+import { Button } from '@/components/ui/button';
 
 export default function LoginPage() {
   return (
@@ -17,6 +18,11 @@ export default function LoginPage() {
           Let's get your learning path set up.
         </p>
         <LoginForm />
+        <div className="mt-6">
+            <Button variant="link" asChild>
+                <Link href="/">Back to Main Page</Link>
+            </Button>
+        </div>
       </div>
     </div>
   );
