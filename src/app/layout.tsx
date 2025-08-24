@@ -5,7 +5,6 @@ import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
-import Chatbot from '@/components/ai/chatbot';
 
 const fontSans = Inter({
   subsets: ['latin'],
@@ -42,7 +41,6 @@ export default function RootLayout({
           <Footer />
         </div>
         <Toaster />
-        <Chatbot />
       </body>
     </html>
   );
