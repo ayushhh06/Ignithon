@@ -21,6 +21,11 @@ export default function Chatbot() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     if (isOpen && scrollAreaRef.current) {
@@ -63,6 +68,10 @@ export default function Chatbot() {
       return message.content[0].text;
     }
     return '';
+  }
+
+  if (!isClient) {
+    return null;
   }
 
   return (

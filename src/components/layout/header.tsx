@@ -17,11 +17,13 @@ import { useToast } from '@/hooks/use-toast';
 
 export default function Header() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isClient, setIsClient] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
   const { toast } = useToast();
 
   useEffect(() => {
+    setIsClient(true);
     const loggedInStatus = localStorage.getItem('educonnect_isLoggedIn') === 'true';
     setIsLoggedIn(loggedInStatus);
   }, [pathname]);
@@ -64,6 +66,9 @@ export default function Header() {
     });
   }
 
+  if (!isClient) {
+    return null;
+  }
 
   if (pathname === '/') {
     return (

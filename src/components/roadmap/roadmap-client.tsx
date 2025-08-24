@@ -35,12 +35,11 @@ export default function RoadmapClient() {
   useEffect(() => {
     if (userGrade) {
       const roadmapData = masterRoadmapData[userGrade] || [];
-      const currentProgress = JSON.parse(localStorage.getItem(`educonnect_progress_${userGrade}`) || '[]');
-      if (currentProgress.length !== roadmapData.length) {
+      if (progress.length !== roadmapData.length) {
         setProgress(new Array(roadmapData.length).fill(false));
       }
     }
-  }, [userGrade, setProgress]);
+  }, [userGrade, setProgress, progress.length]);
 
   const roadmapData = masterRoadmapData[userGrade] || [];
 
