@@ -58,7 +58,7 @@ export default function LoginForm({ prefilledName }: LoginFormProps) {
         />
       )}
       <Select onValueChange={setGrade} value={grade}>
-        <SelectTrigger className="w-full p-3 text-lg h-auto text-white">
+        <SelectTrigger className="w-full p-3 text-lg h-auto">
           <SelectValue placeholder="Select a Grade" />
         </SelectTrigger>
         <SelectContent>
