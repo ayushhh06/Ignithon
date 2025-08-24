@@ -51,14 +51,14 @@ export default function LoginForm({ prefilledName }: LoginFormProps) {
           type="text"
           id="name-input"
           placeholder="Enter Student's Name"
-          className="w-full p-3 text-lg h-auto"
+          className="w-full p-3 text-lg h-auto bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
           value={name}
           onChange={(e) => setName(e.target.value)}
           aria-label="Student's Name"
         />
       )}
       <Select onValueChange={setGrade} value={grade}>
-        <SelectTrigger className="w-full p-3 text-lg h-auto">
+        <SelectTrigger className="w-full p-3 text-lg h-auto bg-slate-700 border-slate-600 text-white data-[placeholder]:text-slate-400">
           <SelectValue placeholder="Select a Grade" />
         </SelectTrigger>
         <SelectContent>
