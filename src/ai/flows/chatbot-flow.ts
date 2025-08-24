@@ -27,28 +27,6 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
   return chatFlow(input);
 }
 
-const chatPrompt = ai.definePrompt({
-  name: 'chatPrompt',
-  input: {schema: ChatInputSchema},
-  prompt: `You are a friendly and helpful AI assistant for EduConnect, a platform for quality education. Your name is Sparky.
-
-  You are designed to answer questions about the platform, provide explanations on educational topics, and help students on their learning journey. Be encouraging and positive.
-
-  Here is the conversation history:
-  {{#each history}}
-    {{#if (eq this.role "user")}}
-      User: {{{this.content}}}
-    {{/if}}
-    {{#if (eq this.role "model")}}
-      Sparky: {{{this.content}}}
-    {{/if}}
-  {{/each}}
-  
-  User: {{{message}}}
-  Sparky:
-  `,
-});
-
 const chatFlow = ai.defineFlow(
   {
     name: 'chatFlow',
@@ -56,28 +34,12 @@ const chatFlow = ai.defineFlow(
     outputSchema: z.string(),
   },
   async input => {
-    // A more robust way to build the history for the prompt
-    const historyMessages = input.history.map(message => {
-        if (message.role === 'user') {
-            return `User: ${message.content}`;
-        } else {
-            return `Sparky: ${message.content}`;
-        }
-    }).join('\n');
-
-    const prompt = `You are a friendly and helpful AI assistant for EduConnect, a platform for quality education. Your name is Sparky.
-
-You are designed to answer questions about the platform, provide explanations on educational topics, and help students on their learning journey. Be encouraging and positive.
-
-Here is the conversation history:
-${historyMessages}
-
-User: ${input.message}
-Sparky:
-`;
-
     const {output} = await ai.generate({
-        prompt: prompt,
+      prompt: `You are a friendly and helpful AI assistant for EduConnect, a platform for quality education. Your name is Sparky. You are designed to answer questions about the platform, provide explanations on educational topics, and help students on their learning journey. Be encouraging and positive.`,
+      history: [
+        ...input.history,
+        { role: 'user', content: input.message },
+      ],
     });
     
     return output || 'Sorry, I am unable to respond at the moment.';
