@@ -1,0 +1,101 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { Menu, BookOpenCheck } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import Logo from '@/components/logo';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTrigger,
+} from '@/components/ui/sheet';
+
+export default function Header() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    // Check localStorage only on the client side
+    setIsLoggedIn(localStorage.getItem('educonnect_isLoggedIn') === 'true');
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.clear();
+    setIsLoggedIn(false);
+    router.push('/');
+    window.location.reload();
+  };
+
+  return (
+    <header className="bg-card shadow-md sticky top-0 z-40">
+      <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
+        <Link href={isLoggedIn ? "/roadmap" : "/"} className="flex items-center gap-2 text-2xl font-bold text-primary-foreground">
+          <Logo className="h-7 w-7 text-primary" />
+          <span className='text-foreground'>EduPath</span>
+        </Link>
+        
+        {/* Desktop Menu */}
+        <div className="hidden md:flex space-x-6 items-center">
+          {isLoggedIn ? (
+            <>
+              <Link href="/roadmap" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+                Roadmap
+              </Link>
+              <Link href="/resources" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+                Resources
+              </Link>
+              <Button onClick={handleLogout} variant="destructive" size="sm">
+                Log Out
+              </Button>
+            </>
+          ) : (
+             <Button asChild>
+                <Link href="/">Log In</Link>
+            </Button>
+          )}
+        </div>
+
+        {/* Mobile Menu */}
+        <div className="md:hidden">
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right">
+              <SheetHeader>
+                <Link href={isLoggedIn ? "/roadmap" : "/"} className="flex items-center gap-2 text-xl font-bold text-primary-foreground mb-4">
+                  <Logo className="h-6 w-6 text-primary" />
+                  <span className='text-foreground'>EduPath</span>
+                </Link>
+              </SheetHeader>
+              <div className="flex flex-col space-y-4">
+                {isLoggedIn ? (
+                  <>
+                    <Link href="/roadmap" className="text-muted-foreground hover:text-foreground">
+                      Roadmap
+                    </Link>
+                    <Link href="/resources" className="text-muted-foreground hover:text-foreground">
+                      Resources
+                    </Link>
+                    <Button onClick={handleLogout} variant="destructive">
+                      Log Out
+                    </Button>
+                  </>
+                ) : (
+                  <Button asChild>
+                    <Link href="/">Log In</Link>
+                  </Button>
+                )}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </nav>
+    </header>
+  );
+}
