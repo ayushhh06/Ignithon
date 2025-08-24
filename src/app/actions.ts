@@ -3,7 +3,6 @@
 import { learningPathRecommendation } from '@/ai/flows/learning-path-recommendation';
 import type { LearningPathRecommendationInput } from '@/ai/flows/learning-path-recommendation';
 import { chat } from '@/ai/flows/chatbot-flow';
-import type { ChatHistory } from '@/lib/types';
 import type { Message } from 'genkit/history';
 
 export async function getLearningPathRecommendations(
