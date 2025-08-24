@@ -38,7 +38,8 @@ const chatPrompt = ai.definePrompt({
   {{#each history}}
     {{#if (eq this.role "user")}}
       User: {{{this.content}}}
-    {{else}}
+    {{/if}}
+    {{#if (eq this.role "model")}}
       Sparky: {{{this.content}}}
     {{/if}}
   {{/each}}
