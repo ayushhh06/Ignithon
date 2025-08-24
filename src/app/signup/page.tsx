@@ -34,10 +34,11 @@ export default function SignUpPage() {
     }
 
     setMessageType('success');
-    setMessage(`Account created successfully! Welcome, ${fullName}.`);
+    const firstName = fullName.split(' ')[0];
+    setMessage(`Account created successfully! Welcome, ${firstName}.`);
 
     setTimeout(() => {
-      router.push('/login');
+      router.push(`/login?name=${encodeURIComponent(firstName)}`);
     }, 2000);
   };
 

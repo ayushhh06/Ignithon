@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -13,11 +13,21 @@ import {
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 
-export default function LoginForm() {
-  const [name, setName] = useState('');
+interface LoginFormProps {
+  prefilledName?: string;
+}
+
+export default function LoginForm({ prefilledName }: LoginFormProps) {
+  const [name, setName] = useState(prefilledName || '');
   const [grade, setGrade] = useState('');
   const router = useRouter();
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (prefilledName) {
+      setName(prefilledName);
+    }
+  }, [prefilledName]);
 
   const handleStartLearning = () => {
     if (!name.trim() || !grade) {
@@ -36,15 +46,17 @@ export default function LoginForm() {
 
   return (
     <div className="space-y-6">
-      <Input
-        type="text"
-        id="name-input"
-        placeholder="Enter Student's Name"
-        className="w-full p-3 text-lg h-auto"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        aria-label="Student's Name"
-      />
+      {!prefilledName && (
+        <Input
+          type="text"
+          id="name-input"
+          placeholder="Enter Student's Name"
+          className="w-full p-3 text-lg h-auto"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          aria-label="Student's Name"
+        />
+      )}
       <Select onValueChange={setGrade} value={grade}>
         <SelectTrigger className="w-full p-3 text-lg h-auto">
           <SelectValue placeholder="Select a Grade" />
