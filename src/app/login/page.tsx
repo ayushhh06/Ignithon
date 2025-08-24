@@ -18,7 +18,13 @@ export default function LoginPage() {
           Let's get your learning path set up.
         </p>
         <LoginForm />
-        <div className="mt-6">
+        <div className="mt-6 text-center text-sm text-muted-foreground">
+            <p>
+                New here?{' '}
+                <Button variant="link" asChild className="p-0">
+                    <Link href="/signup">Create an account</Link>
+                </Button>
+            </p>
             <Button variant="link" asChild>
                 <Link href="/">Back to Main Page</Link>
             </Button>
